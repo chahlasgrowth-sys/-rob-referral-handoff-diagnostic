@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4ef">
+<title>Rob Bilbro | Referral Conversion Diagnostic</title>
+
+<style>
+:root {
+  --navy: #14243a;
+  --navy-light: #233951;
+  --gold: #ad9566;
+  --cream: #f6f4ef;
+  --white: #ffffff;
+  --ink: #263342;
+  --muted: #7b8490;
+  --line: #e8e4db;
+  --green: #607d6a;
+  --red: #a65d52;
+  --shadow: 0 18px 55px rgba(20,36,58,.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  width: min(100% - 36px, 760px);
+  margin: 0 auto;
+  padding: 34px 0 60px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.top-note {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.hero {
+  padding: 58px 0 36px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+h1 {
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(35px, 7vw, 53px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.8px;
+  margin: 0 0 20px;
+}
+
+.hero p {
+  max-width: 590px;
+  color: #697482;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.gold-line {
+  width: 52px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 28px;
+}
+
+.intro-card {
+  background: var(--navy);
+  color: white;
+  border-radius: 5px;
+  padding: 25px 27px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+.intro-card .small-label {
+  color: #c5b18b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.intro-card p {
+  color: #e1e6eb;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 10px;
+}
+
+.section-number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+  margin: 0;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+
+.stage {
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+}
+
+.stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stage-name {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.stage-detail {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.stage-index {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #e3e0d8;
+  border-radius: 3px;
+  outline: none;
+  color: var(--navy);
+  font-size: 16px;
+  background: #fdfcf9;
+  transition: border .2s, box-shadow .2s;
+}
+
+input[type="number"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(173,149,102,.12);
+}
+
+input::placeholder {
+  color: #b2b5b8;
+}
+
+.helper {
+  color: #9299a1;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.error {
+  display: none;
+  color: var(--red);
+  background: #fbf1ef;
+  border-left: 3px solid var(--red);
+  padding: 12px 14px;
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+.primary-button {
+  width: 100%;
+  border: none;
+  background: var(--navy);
+  color: white;
+  padding: 17px 20px;
+  margin-top: 23px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.primary-button:hover {
+  background: var(--navy-light);
+  transform: translateY(-1px);
+}
+
+.privacy {
+  text-align: center;
+  color: #9299a1;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 17px auto 0;
+  max-width: 500px;
+}
+
+/* RESULT */
+
+#result {
+  display: none;
+  margin-top: 28px;
+  scroll-margin-top: 20px;
+}
+
+.result-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.result-header {
+  background: var(--navy);
+  padding: 27px 29px;
+  color: white;
+}
+
+.result-header .eyebrow {
+  margin-bottom: 8px;
+}
+
+.result-header h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.result-body {
+  padding: 27px 29px 30px;
+}
+
+.result-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.gap-title {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.result-description {
+  color: #697482;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 23px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.metric {
+  background: #f8f7f3;
+  border: 1px solid var(--line);
+  padding: 17px;
+}
+
+.metric strong {
+  display: block;
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.breakdown-title {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-row .name {
+  color: #596575;
+}
+
+.breakdown-row .value {
+  color: var(--navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bar-track {
+  width: 100%;
+  height: 5px;
+  background: #eeeae2;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--gold);
+}
+
+.insight-box {
+  background: #f8f7f3;
+  border-left: 3px solid var(--gold);
+  padding: 18px 19px;
+  margin-top: 25px;
+}
+
+.insight-box strong {
+  display: block;
+  color: var(--navy);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.insight-box p {
+  color: #687482;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.next-step {
+  margin-top: 24px;
+  padding-top: 21px;
+  border-top: 1px solid var(--line);
+}
+
+.next-step h3 {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.next-step p {
+  color: #697482;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.action-button {
+  border: 1px solid var(--navy);
+  background: white;
+  color: var(--navy);
+  padding: 14px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.action-button.dark {
+  background: var(--navy);
+  color: white;
+}
+
+.disclaimer {
+  color: #9299a1;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.footer {
+  text-align: center;
+  padding: 35px 0 0;
+  color: #9299a1;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.footer strong {
+  color: var(--navy);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 520px) {
+  .page { width: min(100% - 26px, 760px); padding-top: 22px; }
+  .hero { padding: 42px 0 29px; }
+  .form-card { padding: 22px 18px; }
+  .intro-card { padding: 21px; }
+  .result-header { padding: 23px 20px; }
+  .result-body { padding: 23px 19px; }
+  .action-buttons { grid-template-columns: 1fr; }
+  .top-note { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <header class="topbar">
+    <div class="brand">SHARD <span>MEDIA</span></div>
+    <div class="top-note">Private Business Diagnostic</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Prepared for Rob Bilbro</div>
+    <h1>From Referral<br>to Closed Transaction.</h1>
+    <p>
+      A private diagnostic to examine how referrals move through your
+      business — from the initial introduction to a completed transaction.
+      The objective is to identify where the handoff deserves closer attention.
+    </p>
+    <div class="gold-line"></div>
+  </section>
+
+  <section class="intro-card">
+    <div class="small-label">The five-stage referral funnel</div>
+    <p>
+      Referral-based businesses depend on more than the quality of an introduction.
+      Each transition matters: making contact, establishing a conversation,
+      securing a consultation, and ultimately representing the client.
+      Enter approximate numbers from one consistent reporting period to see
+      how your funnel is performing.
+    </p>
+  </section>
+
+  <section class="form-card">
+    <div class="section-heading">
+      <span class="section-number">01</span>
+      <h2>Map Your Referral Flow</h2>
+    </div>
+
+    <p class="section-description">
+      Use the same time period for all five stages. Estimates are acceptable
+      for this initial screening.
+    </p>
+
+    <div class="stage">
+      <div class="stage-top">
+        <div>
+          <div class="stage-name">Referrals Received</div>
+          <div class="stage-detail">Total introductions received</div>
+        </div>
+        <div class="stage-index">01</div>
+      </div>
+      <input type="number" id="s1" min="0" step="1" placeholder="e.g. 50">
+    </div>
+
+    <div class="stage">
+      <div class="stage-top">
+        <div>
+          <div class="stage-name">Successfully Contacted</div>
+          <div class="stage-detail">People you successfully reached</div>
+        </div>
+        <div class="stage-index">02</div>
+      </div>
+      <input type="number" id="s2" min="0" step="1" placeholder="e.g. 42">
+    </div>
+
+    <div class="stage">
+      <div class="stage-top">
+        <div>
+          <div class="stage-name">Two-Way Conversations</div>
+          <div class="stage-detail">People who engaged in a genuine conversation</div>
+        </div>
+        <div class="stage-index">03</div>
+      </div>
+      <input type="number" id="s3" min="0" step="1" placeholder="e.g. 30">
+    </div>
+
+    <div class="stage">
+      <div class="stage-top">
+        <div>
+          <div class="stage-name">Consultations Booked</div>
+          <div class="stage-detail">People who scheduled a consultation</div>
+        </div>
+        <div class="stage-index">04</div>
+      </div>
+      <input type="number" id="s4" min="0" step="1" placeholder="e.g. 18">
+    </div>
+
+    <div class="stage">
+      <div class="stage-top">
+        <div>
+          <div class="stage-name">Closed Transactions</div>
+          <div class="stage-detail">Referral-originated clients who completed a transaction</div>
+        </div>
+        <div class="stage-index">05</div>
+      </div>
+      <input type="number" id="s5" min="0" step="1" placeholder="e.g. 10">
+    </div>
+
+    <div class="error" id="error" role="alert"></div>
+
+    <button class="primary-button" onclick="runDiagnostic()">
+      Reveal My Conversion Gap
+    </button>
+
+    <p class="privacy">
+      Your figures are processed locally in this browser.
+      No personal client information is requested or stored by this page.
+    </p>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <div class="result-card">
+      <div class="result-header">
+        <div class="eyebrow">Your diagnostic results</div>
+        <h2>Referral Funnel<br>Conversion Review</h2>
+      </div>
+
+      <div class="result-body">
+        <div class="result-label">Primary area to examine</div>
+        <div class="gap-title" id="gapTitle">—</div>
+        <div class="result-description" id="gapDescription"></div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <strong id="conversionRate">—</strong>
+            <span>Overall conversion</span>
+          </div>
+          <div class="metric">
+            <strong id="dropOff">—</strong>
+            <span>Drop-off at weakest transition</span>
+          </div>
+        </div>
+
+        <h3 class="breakdown-title">Stage-by-stage review</h3>
+        <div id="breakdown"></div>
+
+        <div class="insight-box">
+          <strong>What this indicates</strong>
+          <p id="insightText"></p>
+        </div>
+
+        <div class="next-step">
+          <h3>A sensible next step</h3>
+          <p id="nextStepText"></p>
+        </div>
+
+        <div class="action-buttons">
+          <button class="action-button dark" onclick="emailResults()">
+            Email My Results
+          </button>
+          <button class="action-button" onclick="copyResults()">
+            Copy Summary
+          </button>
+        </div>
+
+        <p class="disclaimer">
+          This is an initial screening based on the figures entered, not a full
+          audit of your CRM, conversations, referral sources, or transaction history.
+          A numerical drop-off identifies a transition worth investigating;
+          it does not establish why that drop-off occurred or prove that every
+          person lost represents recoverable revenue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>SHARD MEDIA</strong><br><br>
+    Revenue diagnosis before strategy.
+  </footer>
+
+</main>
+
+<script>
+let latestSummary = "";
+
+const stageNames = [
+  "Referrals received",
+  "Successfully contacted",
+  "Two-way conversations",
+  "Consultations booked",
+  "Closed transactions"
+];
+
+function runDiagnostic() {
+  const error = document.getElementById("error");
+  error.style.display = "none";
+
+  const values = [1,2,3,4,5].map(i => {
+    const raw = document.getElementById("s" + i).value.trim();
+    return raw === "" ? NaN : Number(raw);
+  });
+
+  if (values.some(v => !Number.isFinite(v) || !Number.isInteger(v) || v < 0)) {
+    error.textContent =
+      "Please enter a whole number of zero or greater in every stage.";
+    error.style.display = "block";
+    return;
+  }
+
+  for (let i = 1; i < values.length; i++) {
+    if (values[i] > values[i - 1]) {
+      error.textContent =
+        "Please check your figures. Each later stage must be equal to or lower than the previous stage.";
+      error.style.display = "block";
+      return;
+    }
+  }
+
+  if (values[0] === 0) {
+    error.textContent =
+      "Please enter at least one referral received to calculate conversion.";
+    error.style.display = "block";
+    return;
+  }
+
+  const transitions = [];
+
+  for (let i = 0; i < values.length - 1; i++) {
+    const previous = values[i];
+    const current = values[i + 1];
+    const lost = previous - current;
+    const rate = previous > 0 ? (current / previous) * 100 : 0;
+
+    transitions.push({
+      from: stageNames[i],
+      to: stageNames[i + 1],
+      lost,
+      rate,
+      index: i
+    });
+  }
+
+  // Identify the transition with the largest proportional drop-off.
+  const weakest = transitions.reduce((worst, item) =>
+    item.rate < worst.rate ? item : worst
+  );
+
+  const overall = (values[4] / values[0]) * 100;
+  const totalDrop = values[0] - values[4];
+
+  const transitionLabels = [
+    "Referral to contact",
+    "Contact to conversation",
+    "Conversation to consultation",
+    "Consultation to closed transaction"
+  ];
+
+  const descriptions = [
+    "The largest proportional decline appears between receiving an introduction and successfully reaching that person. The contact process and time to first response are worth examining.",
+    "The largest proportional decline appears between successful contact and a genuine two-way conversation. The quality and structure of the first exchange deserve closer review.",
+    "The largest proportional decline appears between conversation and a booked consultation. The next step after an initial exchange may need closer examination.",
+    "The largest proportional decline appears between consultation and a completed transaction. Qualification, client expectations, follow-up, and the decision process are worth reviewing."
+  ];
+
+  const insights = [
+    "A referral has entered the business, but the transition to successful contact shows the largest proportional decline. Reviewing response timing, contact attempts, and ownership of each introduction would help establish whether this is a process issue.",
+    "People are being reached, but fewer progress into a two-way conversation. The next review should examine how the initial exchange is handled and whether a clear next step is established.",
+    "Conversations are taking place, but fewer people are moving into a scheduled consultation. Reviewing how needs are qualified and how consultations are proposed may clarify the gap.",
+    "Consultations are being booked, but fewer are resulting in closed transactions. Reviewing client fit, consultation outcomes, follow-up, and transaction barriers would help identify the actual cause."
+  ];
+
+  const nextSteps = [
+    "Review a sample of recent referrals and compare the time of introduction, first contact attempt, successful contact, and number of attempts. Look for a consistent pattern before changing the process.",
+    "Review recent first conversations. Check whether each person received a clear next step and whether responsibility for follow-up was assigned.",
+    "Compare conversations that progressed to consultations with those that did not. Look for differences in qualification, timing, and how the consultation was introduced.",
+    "Review consultation outcomes and subsequent follow-up. Identify whether the main issue relates to qualification, client readiness, expectations, or continuity after the meeting."
+  ];
+
+  document.getElementById("gapTitle").textContent =
+    transitionLabels[weakest.index];
+
+  document.getElementById("gapDescription").textContent =
+    descriptions[weakest.index];
+
+  document.getElementById("conversionRate").textContent =
+    overall.toFixed(1) + "%";
+
+  document.getElementById("dropOff").textContent =
+    weakest.lost.toLocaleString();
+
+  document.getElementById("insightText").textContent =
+    insights[weakest.index];
+
+  document.getElementById("nextStepText").textContent =
+    nextSteps[weakest.index];
+
+  const breakdown = document.getElementById("breakdown");
+  breakdown.innerHTML = "";
+
+  transitions.forEach((item, i) => {
+    const row = document.createElement("div");
+    row.className = "breakdown-row";
+
+    const left = document.createElement("div");
+    left.style.flex = "1";
+
+    const name = document.createElement("div");
+    name.className = "name";
+    name.textContent = transitionLabels[i];
+
+    const track = document.createElement("div");
+    track.className = "bar-track";
+
+    const fill = document.createElement("div");
+    fill.className = "bar-fill";
+    fill.style.width = item.rate + "%";
+
+    track.appendChild(fill);
+    left.appendChild(name);
+    left.appendChild(track);
+
+    const value = document.createElement("div");
+    value.className = "value";
+    value.textContent = item.rate.toFixed(1) + "%";
+
+    row.appendChild(left);
+    row.appendChild(value);
+    breakdown.appendChild(row);
+  });
+
+  latestSummary =
+`SHARD MEDIA — REFERRAL CONVERSION DIAGNOSTIC
+Prepared for: Rob Bilbro
+
+REFERRAL FUNNEL
+Referrals received: ${values[0]}
+Successfully contacted: ${values[1]}
+Two-way conversations: ${values[2]}
+Consultations booked: ${values[3]}
+Closed transactions: ${values[4]}
+
+OVERALL CONVERSION: ${overall.toFixed(1)}%
+Total numerical drop-off from first to final stage: ${totalDrop}
+
+PRIMARY TRANSITION TO EXAMINE:
+${transitionLabels[weakest.index]}
+
+Conversion at this transition: ${weakest.rate.toFixed(1)}%
+Numerical drop-off at this transition: ${weakest.lost}
+
+INITIAL INTERPRETATION:
+${insights[weakest.index]}
+
+SUGGESTED NEXT STEP:
+${nextSteps[weakest.index]}
+
+Note: Initial screening only. The figures identify a transition for further investigation; they do not establish the cause of the drop-off or prove recoverable revenue.`;
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+
+  setTimeout(() => {
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
+}
+
+function emailResults() {
+  if (!latestSummary) return;
+
+  const subject = encodeURIComponent(
+    "Rob Bilbro — Referral Conversion Diagnostic Results"
+  );
+
+  const body = encodeURIComponent(latestSummary);
+
+  const mailto =
+    "mailto:shahla@shardmediaagency.com?subject=" +
+    subject + "&body=" + body;
+
+  window.location.href = mailto;
+}
+
+async function copyResults() {
+  if (!latestSummary) return;
+
+  try {
+    await navigator.clipboard.writeText(latestSummary);
+    alert("Your diagnostic summary has been copied.");
+  } catch (err) {
+    const textArea = document.createElement("textarea");
+    textArea.value = latestSummary;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand("copy");
+    textArea.remove();
+    alert("Your diagnostic summary has been copied.");
+  }
+}
+</script>
+
+</body>
+</html>
